@@ -69,10 +69,20 @@ def wedge(b: Bearing, half_width_deg: float | None = None, max_range_m: float = 
     return Polygon(pts)
 
 
-def _xy_dir(bs, fwd):
+def _xy_dir(bs, fwd, ref_range_m: float = 3000.0):
+    """Observer positions and unit ray directions in the local plane.
+
+    The direction is taken towards the geodesic point `ref_range_m` along the
+    bearing, which absorbs the (sub-degree) azimuth distortion of the local
+    projection away from its centre.
+    """
     xy = np.array([fwd.transform(b.lon, b.lat) for b in bs])
-    th = np.radians([b.bearing_true for b in bs])
-    d = np.column_stack([np.sin(th), np.cos(th)])  # east, north
+    far = []
+    for b in bs:
+        lon, lat, _ = GEOD.fwd(b.lon, b.lat, b.bearing_true, ref_range_m)
+        far.append(fwd.transform(lon, lat))
+    d = np.array(far) - xy
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
     return xy, d
 
 
@@ -112,8 +122,10 @@ def least_squares_fix(bs: list[Bearing], center=CENTER):
     for k in range(len(bs)):
         P = np.outer(n[k], n[k])
         M += w[k] * P; v += w[k] * P @ xy[k]
-    if np.linalg.cond(M) > 1e10:
-        raise ValueError("bearings are (nearly) parallel: no unique fix")
+    ang = np.degrees(np.arctan2(d[:, 0], d[:, 1]))
+    spread = max(abs(((a - b + 90) % 180) - 90) for a, b in itertools.combinations(ang, 2))
+    if spread < 2.0 or np.linalg.cond(M) > 1e10:
+        raise ValueError("bearings are (nearly) parallel (<2 deg apart): no usable fix")
     p = np.linalg.solve(M, v)
     r = np.linalg.norm(p - xy, axis=1)
     # covariance: angular sigma -> lateral sigma r*sigma at each observer
@@ -135,13 +147,14 @@ def _grid(bounds_m, res_m):
 
 
 def _bearing_field(bs, X, Y, fwd):
-    """Bearing (deg, true, clockwise from N) from each observer to each cell
-    and range, using the local projection (good to <0.1 deg within ~10 km)."""
-    xy, _ = _xy_dir(bs, fwd)
+    """Exact geodesic bearing (deg true) and range (m) from each observer to
+    every grid cell centre."""
+    inv = Transformer.from_crs(fwd.target_crs, 4326, always_xy=True)
+    lon, lat = inv.transform(X, Y)
     out = []
-    for (ox, oy) in xy:
-        dx, dy = X - ox, Y - oy
-        out.append((np.degrees(np.arctan2(dx, dy)) % 360.0, np.hypot(dx, dy)))
+    for b in bs:
+        az, _, dist = GEOD.inv(np.full(lon.shape, b.lon), np.full(lat.shape, b.lat), lon, lat)
+        out.append((np.asarray(az) % 360.0, np.asarray(dist)))
     return out
 
 
