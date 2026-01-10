@@ -1,0 +1,20 @@
+[project]
+name = "altadena-parrots"
+version = "0.1.0"
+description = "Public-record analysis and sunset-bearing triangulation of Pasadena-Altadena parrot roosts after the 2025 Eaton Fire"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "shapely>=2", "pyproj", "pygeomag>=1.1", "geopandas", "matplotlib", "scipy", "astral>=3"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
