@@ -12,6 +12,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 MANIFEST = RAW / "MANIFEST.json"
+RAW.mkdir(parents=True, exist_ok=True)
 
 # Study window: Pasadena, Altadena, South Pasadena, San Marino, Temple City,
 # Sierra Madre and the Eaton Fire footprint (WGS84 degrees).

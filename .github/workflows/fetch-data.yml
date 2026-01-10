@@ -18,21 +18,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install requests geopandas shapely pyogrio
       - name: Fetch
         working-directory: scripts
         run: |
-          set -e
           ONLY="${{ github.event.inputs.only }}"
-          for s in perimeter basemap inaturalist gbif; do
+          FAIL=0
+          for s in perimeter basemap inaturalist gbif effort; do
             if [ -z "$ONLY" ] || [ "$ONLY" = "$s" ]; then
-              echo "::group::$s"; python fetch_${s}.py; echo "::endgroup::"
+              echo "::group::$s"; python fetch_${s}.py || { echo "::error::$s failed"; FAIL=1; }; echo "::endgroup::"
             fi
           done
+          echo "FETCH_FAIL=$FAIL" >> "$GITHUB_ENV"
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
@@ -40,4 +41,7 @@ jobs:
           git add data/raw
           git diff --cached --quiet && exit 0
           git commit -m "data: refresh raw public datasets ($(date -u +%F))"
-          git push
+          git pull --rebase -q && git push
+      - name: Report fetch failures
+        if: env.FETCH_FAIL == '1'
+        run: exit 1
