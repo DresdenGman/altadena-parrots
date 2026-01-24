@@ -13,6 +13,8 @@ from _common import BBOX, RAW, SESSION, record
 
 TIGER = "https://www2.census.gov/geo/tiger/TIGER2024/PLACE/tl_2024_06_place.zip"
 OVERPASS = "https://overpass-api.de/api/interpreter"
+OVERPASS_MIRRORS = [OVERPASS, "https://overpass.kumi.systems/api/interpreter",
+                    "https://overpass.private.coffee/api/interpreter"]
 AOI = box(BBOX["west"], BBOX["south"], BBOX["east"], BBOX["north"])
 
 
@@ -31,10 +33,20 @@ def tiger_places():
 
 
 def overpass(query: str):
-    r = requests.post(OVERPASS, data={"data": query}, timeout=600,
-                      headers={"User-Agent": SESSION.headers["User-Agent"]})
-    r.raise_for_status()
-    return r.json()
+    import time
+    last = None
+    for attempt in range(3):
+        for url in OVERPASS_MIRRORS:
+            try:
+                r = requests.post(url, data={"data": query}, timeout=600,
+                                  headers={"User-Agent": SESSION.headers["User-Agent"]})
+                if r.status_code == 200:
+                    return r.json()
+                last = f"{url}: HTTP {r.status_code}"
+            except requests.RequestException as e:  # noqa: PERF203
+                last = f"{url}: {e}"
+            time.sleep(10)
+    raise RuntimeError(f"Overpass failed: {last}")
 
 
 def to_gdf(js):
@@ -73,6 +85,39 @@ out geom;"""
                n_rows=len(g))
 
 
+def osm_landmarks():
+    """Named parks, schools, civic buildings: used only to describe where
+    clusters fall ("nearest named place"), never as data."""
+    b = f"{BBOX['south']},{BBOX['west']},{BBOX['north']},{BBOX['east']}"
+    q = f"""[out:json][timeout:300];
+(nwr["leisure"="park"]["name"]({b});
+ nwr["amenity"~"^(townhall|school|college|university|library|hospital)$"]["name"]({b});
+ nwr["tourism"~"^(museum|attraction)$"]["name"]({b}););
+out center tags;"""
+    js = overpass(q)
+    from shapely.geometry import Point
+    feats = []
+    for el in js["elements"]:
+        c = el.get("center") or ({"lat": el["lat"], "lon": el["lon"]} if "lat" in el else None)
+        if not c:
+            continue
+        t = el.get("tags", {})
+        kind = t.get("leisure") or t.get("amenity") or t.get("tourism") or ""
+        feats.append({"osm_type": el["type"], "osm_id": el["id"], "name": t.get("name", ""),
+                      "kind": kind, "geometry": Point(c["lon"], c["lat"])})
+    g = gpd.GeoDataFrame(feats, crs=4326)
+    out = RAW / "osm_landmarks_aoi.geojson"
+    g.to_file(out, driver="GeoJSON")
+    record(out, "OpenStreetMap via Overpass API", OVERPASS, "ODbL 1.0 — (c) OpenStreetMap contributors",
+           notes=q.replace("\n", " "), n_rows=len(g))
+
+
 if __name__ == "__main__":
-    tiger_places()
-    osm_layers()
+    import sys
+    which = sys.argv[1:] or ["tiger", "osm", "landmarks"]
+    if "tiger" in which:
+        tiger_places()
+    if "osm" in which:
+        osm_layers()
+    if "landmarks" in which:
+        osm_landmarks()
