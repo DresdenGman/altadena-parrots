@@ -1,0 +1,1 @@
+obs_id,date_local,time_local,vantage_id,lat,lon,gps_accuracy_m,bearing_mag_deg,bearing_err_deg,compass,flock_size_class,flock_size_est,taxon_guess,height,heading_stable,notes
