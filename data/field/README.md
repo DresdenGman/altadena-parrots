@@ -2,7 +2,7 @@
 
 These are the observer's own field records. Nothing in this folder is
 simulated or reconstructed; every row is what was read and written down. The
-triangulation figure (`figures/fig3_field_triangulation.png`) is drawn from
+triangulation figure (`figures/fig5_field_triangulation.png`) is drawn from
 `observations.csv` once it has at least two bearings from two different
 vantage points on the same evening.
 
@@ -12,6 +12,14 @@ vantage points on the same evening.
 | `observations.csv` | flock whose vanishing bearing you read | each evening, transcribed from the notebook |
 | `roost_checks.csv` | walk-in check of the predicted area | the evening after a fix |
 | `evenings.csv` | evening | each evening (weather, sunset, who observed) |
+
+## `vantage_points.csv`
+
+Five planned spots in public parks, taken from OpenStreetMap park polygons.
+`bearing_true_to_city_hall` and `bearing_true_to_old_site` are computed
+geodesic bearings (predictions under H1 and H0, see `docs/field-protocol.md`);
+`bearing_mag_to_city_hall` subtracts the WMM2025 declination for Jan 1, 2027.
+`sightline_checked` stays empty until the spot is checked on foot.
 
 ## `observations.csv`
 
