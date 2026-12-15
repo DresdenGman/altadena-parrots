@@ -38,12 +38,32 @@
     "source": "iNaturalist API v1 /observations",
     "url": "https://api.inaturalist.org/v1/observations"
   },
+  "osm_green_aoi.geojson": {
+    "bytes": 150906,
+    "license": "ODbL 1.0 \u2014 (c) OpenStreetMap contributors",
+    "n_rows": 160,
+    "notes": "[out:json][timeout:300]; (way[\"leisure\"~\"^(park|golf_course|nature_reserve)$\"](34.08,-118.22,34.24,-118.02);  way[\"landuse\"~\"^(cemetery)$\"](34.08,-118.22,34.24,-118.02);); out geom;",
+    "retrieved_utc": "2026-12-15T05:52:29+00:00",
+    "sha256": "66b904d70e047398bce073ea2c5d918fc393c3ab00189ee3366a21999b2ab8c0",
+    "source": "OpenStreetMap via Overpass API",
+    "url": "https://overpass-api.de/api/interpreter"
+  },
+  "osm_landmarks_aoi.geojson": {
+    "bytes": 102193,
+    "license": "ODbL 1.0 \u2014 (c) OpenStreetMap contributors",
+    "n_rows": 479,
+    "notes": "[out:json][timeout:300]; (nwr[\"leisure\"=\"park\"][\"name\"](34.08,-118.22,34.24,-118.02);  nwr[\"amenity\"~\"^(townhall|school|college|university|library|hospital)$\"][\"name\"](34.08,-118.22,34.24,-118.02);  nwr[\"tourism\"~\"^(museum|attraction)$\"][\"name\"](34.08,-118.22,34.24,-118.02);); out center tags;",
+    "retrieved_utc": "2026-12-15T05:53:05+00:00",
+    "sha256": "523575051cbf584f912a4f80110db2fc8c0e0953a9f33badbdfead82b9d29caa",
+    "source": "OpenStreetMap via Overpass API",
+    "url": "https://overpass-api.de/api/interpreter"
+  },
   "osm_roads_aoi.geojson": {
     "bytes": 2728240,
     "license": "ODbL 1.0 \u2014 (c) OpenStreetMap contributors",
     "n_rows": 7500,
     "notes": "[out:json][timeout:300]; way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary)$\"](34.08,-118.22,34.24,-118.02); out geom;",
-    "retrieved_utc": "2026-12-15T05:31:08+00:00",
+    "retrieved_utc": "2026-12-15T05:51:44+00:00",
     "sha256": "bd5802a3b764cd69882897ba848a4661497cd0a0317f5a9b6709dd1e94fff19b",
     "source": "OpenStreetMap via Overpass API",
     "url": "https://overpass-api.de/api/interpreter"
@@ -53,7 +73,7 @@
     "license": "Public domain (US Government work)",
     "n_rows": 19,
     "notes": "",
-    "retrieved_utc": "2026-12-15T05:30:18+00:00",
+    "retrieved_utc": "2026-12-15T05:50:59+00:00",
     "sha256": "37dc2f49050aa2ad2ccc8ef5c50345efa15630cac4b2dd9864c19d2156b90de4",
     "source": "US Census Bureau TIGER/Line 2024 Places (California)",
     "url": "https://www2.census.gov/geo/tiger/TIGER2024/PLACE/tl_2024_06_place.zip"
