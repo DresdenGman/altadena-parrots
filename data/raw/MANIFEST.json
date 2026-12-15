@@ -1,0 +1,61 @@
+{
+  "eaton_fire_2025_perimeter.geojson": {
+    "bytes": 141483,
+    "license": "CC BY 4.0 (State of California / CAL FIRE)",
+    "notes": "INC_NUM=00009087, GIS_ACRES=14056.26, IRWINID={72660ADC-B5EF-4D96-A33F-B4EA3740A4E3}",
+    "retrieved_utc": "2026-12-15T05:30:17+00:00",
+    "sha256": "d2345e8b147004de71d6ee157a13e427dc102294daa93e7fae87c1adec9fff35",
+    "source": "CAL FIRE FRAP \u2014 California Historic Fire Perimeters (FeatureServer/0)",
+    "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/California_Historic_Fire_Perimeters/FeatureServer/0/query"
+  },
+  "effort_aves_1km.csv": {
+    "bytes": 34410,
+    "license": "Counts only (no records). Underlying data: see per-source licences.",
+    "n_rows": 544,
+    "notes": "cell=0.01x0.012 deg, periods={'pre': ('2022-01-08', '2025-01-07'), 'post': ('2025-01-08', '2026-12-14')}",
+    "retrieved_utc": "2026-12-15T05:48:35+00:00",
+    "sha256": "c36269ba10f4db0bea032471231fdcd3418e96499cc44577d5ed23cc1432ca70",
+    "source": "iNaturalist API counts + GBIF occurrence-search counts (eBird Observation Dataset)",
+    "url": "https://api.inaturalist.org/v1/observations ; https://api.gbif.org/v1/occurrence/search"
+  },
+  "gbif_psittaciformes.csv": {
+    "bytes": 15835477,
+    "license": "Per-record (license column). eBird Observation Dataset records are CC BY 4.0; cite GBIF.org and the eBird Observation Dataset (doi:10.15468/aomfnb).",
+    "n_rows": 51067,
+    "notes": "orderKey=1445 (Psittaciformes), bbox={'south': 34.08, 'west': -118.22, 'north': 34.24, 'east': -118.02}, hasCoordinate=true",
+    "retrieved_utc": "2026-12-15T05:36:21+00:00",
+    "sha256": "259354d78c3a5feb9b494aec625b89778512fd3a43578dc33ec6f1eda6a0710a",
+    "source": "GBIF occurrence search API",
+    "url": "https://api.gbif.org/v1/occurrence/search"
+  },
+  "inat_psittaciformes.csv": {
+    "bytes": 1331098,
+    "license": "Per-record (license_code column; CC0/CC-BY/CC-BY-NC or none). Only id/date/location/taxon/licence stored; no observer identity.",
+    "n_rows": 8023,
+    "notes": "taxon_id=18874 (Psittaciformes), bbox={'south': 34.08, 'west': -118.22, 'north': 34.24, 'east': -118.02}, verifiable=any",
+    "retrieved_utc": "2026-12-15T05:32:39+00:00",
+    "sha256": "448a6a09f5678858158e7508a06ef27e3f0a6f1d5d12499291505cb31f827fe9",
+    "source": "iNaturalist API v1 /observations",
+    "url": "https://api.inaturalist.org/v1/observations"
+  },
+  "osm_roads_aoi.geojson": {
+    "bytes": 2728240,
+    "license": "ODbL 1.0 \u2014 (c) OpenStreetMap contributors",
+    "n_rows": 7500,
+    "notes": "[out:json][timeout:300]; way[\"highway\"~\"^(motorway|trunk|primary|secondary|tertiary)$\"](34.08,-118.22,34.24,-118.02); out geom;",
+    "retrieved_utc": "2026-12-15T05:31:08+00:00",
+    "sha256": "bd5802a3b764cd69882897ba848a4661497cd0a0317f5a9b6709dd1e94fff19b",
+    "source": "OpenStreetMap via Overpass API",
+    "url": "https://overpass-api.de/api/interpreter"
+  },
+  "tiger2024_places_aoi.geojson": {
+    "bytes": 618313,
+    "license": "Public domain (US Government work)",
+    "n_rows": 19,
+    "notes": "",
+    "retrieved_utc": "2026-12-15T05:30:18+00:00",
+    "sha256": "37dc2f49050aa2ad2ccc8ef5c50345efa15630cac4b2dd9864c19d2156b90de4",
+    "source": "US Census Bureau TIGER/Line 2024 Places (California)",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/PLACE/tl_2024_06_place.zip"
+  }
+}

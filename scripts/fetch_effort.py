@@ -23,7 +23,7 @@ AVES_GBIF = 212        # GBIF backbone classKey for Aves
 DLAT, DLON = 0.01, 0.012   # ~1.11 km x ~1.10 km at 34.2 N
 PERIODS = {             # Eaton Fire ignition: 2025-01-07 18:18 PST
     "pre": ("2022-01-08", "2025-01-07"),
-    "post": ("2025-01-08", "2026-01-09"),
+    "post": ("2025-01-08", "2026-12-14"),
 }
 
 
