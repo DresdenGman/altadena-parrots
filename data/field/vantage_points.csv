@@ -1,0 +1,6 @@
+vantage_id,name,lat,lon,source,osm_id,dist_to_city_hall_m,bearing_true_to_city_hall,bearing_mag_to_city_hall,bearing_true_to_old_site,declination_2027_deg,sightline_checked,notes
+V1,Washington Park,34.1681,-118.1363,"OpenStreetMap park polygon, representative point",474950486,2338,196.0,184.7,276.8,11.32,,
+V2,Jefferson Park,34.1547,-118.1188,"OpenStreetMap park polygon, representative point",474950468,2385,251.4,240.1,299.5,11.31,,
+V3,Allendale Park,34.1261,-118.1449,"OpenStreetMap park polygon, representative point",301165196,2416,3.5,352.2,354.2,11.31,,
+V4,Singer Park,34.1352,-118.1562,"OpenStreetMap park polygon, representative point",43070193,1838,40.3,29.0,8.3,11.32,,
+V5,Brookside Park,34.1538,-118.1645,"OpenStreetMap park polygon, representative point",30929924,2063,108.7,97.4,37.1,11.32,,

@@ -93,7 +93,7 @@ def fig1_map(fire, places, roads, agg, cl, res):
     old, new = res["old_roost"], res["new_roost"]
     for ax, d, col, title in [
         (axes[0], pre, BLUE, "Before: Sep 2016 – Jan 7, 2025"),
-        (axes[1], post, ORANGE, "After: roost season Sep 2025 – Mar 2026")]:
+        (axes[1], post, ORANGE, "After: Sep – Dec 2025")]:
         base(ax, fire, places, roads)
         ax.scatter(d.lon, d.lat, s=size(d["count"]), color=col, alpha=0.55, lw=0.6,
                    edgecolor=SURF, zorder=5)
@@ -105,12 +105,12 @@ def fig1_map(fire, places, roads, agg, cl, res):
                    edgecolor=INK, lw=1.2, zorder=7)
         ax.scatter([new["lon"]], [new["lat"]], marker="s", s=80, facecolor="none",
                    edgecolor=INK, lw=1.2, zorder=7)
-    axes[0].annotate("Fair Oaks Ave corridor\n(Washington Blvd to Orange Grove)\n"
+    axes[0].annotate("La Pintoresca Park, Fair Oaks Ave\n"
                      f"{old['n_nights']} evenings, up to {old['max_count']:,.0f} birds",
                      xy=(old["lon"], old["lat"]), xytext=(-118.192, 34.198), fontsize=7.2, color=INK,
                      arrowprops=dict(arrowstyle="-", color=INK2, lw=0.7), zorder=8)
     n_new = post[post.cluster_id == new["cluster_id"]].date.nunique()
-    axes[1].annotate(f"Pasadena City Hall\n{n_new} evenings with a\n100+ count in 2025-26,\n"
+    axes[1].annotate(f"Pasadena City Hall\n{n_new} evenings with a\n100+ count, Sep–Dec 2025,\n"
                      f"up to {new['max_count']:,.0f} birds",
                      xy=(new["lon"], new["lat"]), xytext=(-118.192, 34.121), fontsize=7.2, color=INK,
                      arrowprops=dict(arrowstyle="-", color=INK2, lw=0.7), zorder=8)

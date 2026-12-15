@@ -78,6 +78,7 @@
     "bearing_true_deg": 165.2
   },
   "old_roost_share_test": {
+    "months": "Sep-Dec only",
     "pre_seasons": [
       "2016-17",
       "2017-18",
@@ -88,10 +89,11 @@
       "2022-23",
       "2023-24"
     ],
-    "pre_share_of_nights": 0.4088050314465409,
+    "unit": "site-evenings with a 100+ dusk count",
+    "pre_share_of_nights": 0.45294117647058824,
     "nights_2025_26": 80,
     "nights_at_old_2025_26": 0,
-    "binomial_p_less": 5.475935730988004e-19
+    "binomial_p_less": 1.103372546931139e-21
   },
   "old_roost_still_birded": {
     "effort_cell": {

@@ -108,9 +108,11 @@ def main():
     main_pre = (cl.sort_values("n_pre", ascending=False).iloc[0])
     main_post = (cl.sort_values("n_post", ascending=False).iloc[0])
     pre_seasons = [f"{y}-{str(y+1)[-2:]}" for y in range(2016, 2024)]
-    nights_pre = s[s.season.isin(pre_seasons)].drop_duplicates(["date", "cluster_id"])
+    # eBird via GBIF ends Dec 31, 2025, so 2025-26 holds only Sep-Dec: compare like with like
+    sep_dec = s.date.dt.month >= 9
+    nights_pre = s[s.season.isin(pre_seasons) & sep_dec].drop_duplicates(["date", "cluster_id"])
     p_old_pre = (nights_pre.cluster_id == main_pre.cluster_id).mean()
-    post_nights = s[(s.season == "2025-26")].drop_duplicates(["date", "cluster_id"])
+    post_nights = s[(s.season == "2025-26") & sep_dec].drop_duplicates(["date", "cluster_id"])
     k_old_post = int((post_nights.cluster_id == main_pre.cluster_id).sum())
     binom = stats.binomtest(k_old_post, len(post_nights), p_old_pre, alternative="less")
     shift_m = float(haversine_m(main_pre.lat, main_pre.lon, main_post.lat, main_post.lon))
@@ -218,7 +220,7 @@ def main():
                       "inat_evening_last": ie_new.date.max().date().isoformat() if len(ie_new) else None,
                       "inat_evening_nights_2026": int(ie_new[ie_new.date.dt.year == 2026].date.nunique())},
         "shift": {"distance_m": round(shift_m), "bearing_true_deg": round(az, 1)},
-        "old_roost_share_test": {"pre_seasons": pre_seasons, "pre_share_of_nights": p_old_pre,
+        "old_roost_share_test": {"months": "Sep-Dec only", "pre_seasons": pre_seasons, "unit": "site-evenings with a 100+ dusk count", "pre_share_of_nights": p_old_pre,
                                  "nights_2025_26": int(len(post_nights)), "nights_at_old_2025_26": k_old_post,
                                  "binomial_p_less": binom.pvalue},
         "old_roost_still_birded": {"effort_cell": eff_old,
