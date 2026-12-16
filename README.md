@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/DresdenGman/altadena-parrots/actions/workflows/tests.yml/badge.svg)](https://github.com/DresdenGman/altadena-parrots/actions/workflows/tests.yml)
 
+![Where did Pasadena's parrots go to roost after the Eaton Fire?](figures/fig0_banner.png)
+
 Thousands of feral amazon parrots gather every winter evening somewhere in
 Pasadena before they sleep. For at least eleven years one of the main spots
 was **La Pintoresca Park on Fair Oaks Avenue** in north Pasadena. The Eaton Fire burned Altadena from January 7, 2025. This
@@ -17,6 +19,11 @@ out at sunset.
 > is not just missing effort. What caused the move cannot be read from these
 > data.
 
+![Animated map: dusk counts season by season, 2013-14 to 2025-26](figures/anim1_roost_shift.svg)
+
+*Each frame is one roost season (September to March). Blue circles are
+dusk counts of 100+ parrots before the fire, orange after it.*
+
 ![Dusk gatherings before and after the fire](figures/fig1_roost_shift_map.png)
 
 ## What the records show
@@ -26,6 +33,10 @@ out at sunset.
 November 2013 to January 2, 2025; median count 250, highest 2,000). After the
 fire there is one, on March 12, 2025 (300 birds, about 650 m south of the
 park), and none in September to December 2025.
+
+![Calendar of evenings with a 100+ count at the two sites](figures/fig6_monthly_calendar.png)
+
+![Animated running total of evenings at each site](figures/anim2_cumulative_evenings.svg)
 
 **It is not a lack of birders.** In the ~1 km cell around the park, eBird has
 160 bird records of any species from January 8 to December 31, 2025, against
@@ -40,6 +51,12 @@ area were at La Pintoresca Park. In September to December 2025 it was 0 of 80
 (one-sided binomial p ≈ 1 × 10⁻²¹). Only September to December is compared
 because eBird data via GBIF currently end on December 31, 2025.
 
+![Evenings gained and lost at every gathering site](figures/fig9_site_changes.png)
+
+*The shift is not only one site for another: Temple City's sites go quiet
+too (but see the effort caveat below), and smaller Pasadena sites such as
+Lower Arroyo Park gain evenings.*
+
 **Pasadena City Hall took over.** City Hall had one 100+ dusk count before
 the fire (July 2015) and 62 after, the first on October 9, 2025, with a median
 of 800 and a highest count of 2,500 birds. iNaturalist photo records show
@@ -51,6 +68,22 @@ Pasadena City Hall".
 
 ![Evenings with a 100+ count, by site](figures/fig2_roost_timeline.png)
 
+**The City Hall flocks are big.** The median 100+ count at City Hall after
+the fire (800) is about three times the median at La Pintoresca before it
+(250), which fits most of the area's birds now gathering in one place.
+
+![Dusk counts at the ten busiest sites](figures/fig7_flock_sizes.png)
+
+**iNaturalist shows the gathering held through 2026.** eBird on GBIF stops at
+the end of 2025, but iNaturalist records near City Hall continue month after
+month into December 2026. The monthly numbers follow one photo survey's
+effort, so the drop after June 2026 may mean fewer visits rather than fewer
+birds. Around La Pintoresca Park there are none after the fire.
+
+![iNaturalist evenings near each site](figures/fig10_inat_evenings.png)
+
+![Animated bars: iNaturalist evenings at City Hall, month by month](figures/anim5_inat_city_hall.svg)
+
 **Parrots did not vanish from the burn area.** Per bird record, *Amazona* parrots made
 up 1.4 % of eBird records in burned cells before the fire (95 % bootstrap
 interval 1.0–2.0 %) and 1.5 % after (0.9–2.1 %). In unburned cells the share
@@ -58,6 +91,27 @@ was 2.6 % and 2.8 %. The fire changed where people bird far more than whether
 they see parrots.
 
 ![Effort-corrected change in reporting](figures/fig3_effort_corrected_change.png)
+
+Raw numbers of parrot records would mislead here: reports of every kind grow
+year on year, and iNaturalist grew fastest after the fire.
+
+![Parrot records per year in eBird and iNaturalist](figures/fig12_records_per_year.png)
+
+## Which parrots, and when
+
+Almost all large dusk counts are of **Red-crowned Amazons** (*Amazona
+viridigenalis*, IUCN Endangered), often mixed with Yellow-headed and
+Lilac-crowned Amazons. The parakeets in the records keep different hours and
+places and are left out of the roost analysis.
+
+![Species in the records](figures/fig11_species.png)
+
+Big counts cluster in the half hour before sunset, before and after the fire
+alike. That is why the field kit starts recording 45 minutes before sunset.
+
+![Animated sweep of checklist start times through the evening](figures/anim4_dusk_clock.svg)
+
+![Start times of the big counts, before and after the fire](figures/fig8_dusk_timing.png)
 
 ## What the records cannot tell us
 
@@ -109,6 +163,17 @@ readings.
 
 ![Field plan](figures/fig4_field_plan.png)
 
+How it works: correct the compass reading for magnetic declination, then
+cross the ±5° wedges from two or more parks.
+
+![Method: declination and crossing wedges](figures/fig13_method_diagram.png)
+
+From four of the five parks the two hypotheses predict bearings 32° to 81°
+apart, well beyond a ±5° reading error; from Allendale Park they differ by
+only 9°. The animation switches between them.
+
+![Animated predicted bearings under H1 and H0](figures/anim3_bearings_h1_h0.svg)
+
 Declination matters: the WMM2025 model gives **11.3° E** at Pasadena City Hall
 for 2026–27, falling by about 0.1° a year. A compass reading used without
 correction would put a roost 2.4 km away about 470 m off to the side.
@@ -156,6 +221,8 @@ pip install -e ".[test]"
 pytest
 python scripts/analyze_public_records.py
 python scripts/make_figures.py
+python scripts/make_more_figures.py
+python scripts/make_animations.py
 python scripts/field_triangulation.py
 ```
 
@@ -178,14 +245,33 @@ tab.
 - `06-dead-ends-and-unresolved.md`: a template for writing up the side
   questions that did not work out.
 
-## 中文摘要
+## Figure index
 
-**问题**：2025 年 1 月伊顿山火之后，帕萨迪纳的野生鹦鹉在黄昏时聚到哪里过夜？
+All figures are made by scripts in `scripts/` from the files in `data/`.
+Animated SVGs use SMIL, need no JavaScript, and loop; a viewer that does not
+animate SVG shows the last frame.
 
-**公开数据给出的结论**：2013 年到 2025 年 1 月，La Pintoresca 公园（Fair Oaks
-大道，属于帕萨迪纳市，在火线以南 1.3 公里，没有被烧）一直是主要的黄昏聚集点，有 186 个晚上记录到 100 只以上。山火后只出现过一次，2025 年 9 到 12 月一次也没有，而同期仍有观鸟者在那里提交记录，所以不是没人去看。从 2025 年 10 月起，最大的黄昏数量出现在南偏东 2.5 公里外的帕萨迪纳市政厅，最多 2,500 只。烧毁区内鹦鹉占全部鸟类记录的比例在火前后没有明显下降。
-
-**做不到的**：这些数据说明不了搬迁的原因，也说明不了鹦鹉最后睡在哪棵树上。黄昏用罗盘做的实地观测记录在 `data/field/` 的表格里（五个公园观测点、方位角读数）。
+| file | what it shows | script |
+|---|---|---|
+| `fig0_banner` | headline map and numbers | `make_more_figures.py` |
+| `anim1_roost_shift.svg` | dusk counts, one roost season per frame | `make_animations.py` |
+| `fig1_roost_shift_map` | dusk counts before vs after the fire | `make_figures.py` |
+| `fig2_roost_timeline` | evenings per season at each site | `make_figures.py` |
+| `fig3_effort_corrected_change` | parrot share of bird records, burned vs unburned | `make_figures.py` |
+| `fig4_field_plan` | planned parks and predicted bearings | `field_triangulation.py` |
+| `fig6_monthly_calendar` | evenings per month at the two main sites | `make_more_figures.py` |
+| `anim2_cumulative_evenings.svg` | running total of evenings at each site | `make_animations.py` |
+| `fig7_flock_sizes` | size of every dusk count at the ten busiest sites | `make_more_figures.py` |
+| `fig8_dusk_timing` | checklist start times relative to sunset | `make_more_figures.py` |
+| `anim4_dusk_clock.svg` | the same, swept through the evening | `make_animations.py` |
+| `fig9_site_changes` | evenings gained and lost at every site | `make_more_figures.py` |
+| `fig10_inat_evenings` | iNaturalist dusk records near both sites, 2019–2026 | `make_more_figures.py` |
+| `anim5_inat_city_hall.svg` | iNaturalist evenings at City Hall by month | `make_animations.py` |
+| `fig11_species` | species in eBird and iNaturalist | `make_more_figures.py` |
+| `fig12_records_per_year` | growth in reporting, 2000–2026 | `make_more_figures.py` |
+| `fig13_method_diagram` | declination and wedge crossing (predictions) | `make_more_figures.py` |
+| `anim3_bearings_h1_h0.svg` | predicted readings under H1 and H0 | `make_animations.py` |
+| `fig5_field_triangulation` | the fix drawn from the bearings in `data/field/observations.csv` | `field_triangulation.py` |
 
 ## Licence
 
