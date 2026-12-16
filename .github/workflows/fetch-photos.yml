@@ -21,7 +21,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
@@ -42,7 +42,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
-          git add data/photos figures/photos 2>/dev/null || true
+          mkdir -p data/photos figures/photos
+          git add -A data/photos figures/photos
           git diff --cached --quiet && exit 0
           git commit -m "photos: ${{ github.event.inputs.mode }} ($(date -u +%F))"
           git push origin HEAD:${{ github.event.inputs.branch }}

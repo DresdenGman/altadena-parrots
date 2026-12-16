@@ -65,6 +65,18 @@ the park). City Hall (right) has a single evening in July 2015 and then fills Oc
 to December 2025 with 3, 11 and 20 evenings. A site in decline would have
 thinned out over several winters; this one stopped at its peak.
 
+#### This is what the records describe: parrots in the park's trees at nightfall
+
+![Three Red-crowned Amazons in a bare tree at La Pintoresca Park, 28 November 2018](figures/photos/inat_la_pintoresca_red-crowned_2018-11-28.jpg)
+
+A real photo from the old site, posted to iNaturalist and confirmed as
+Red-crowned Amazons by four identifiers. It was taken at the north edge of
+La Pintoresca Park on November 28, 2018, at a recorded time of 5:47 pm,
+around an hour after sunset. Within 500 m of the park, iNaturalist has 13
+openly licensed, research-grade photos of amazons, all taken from 2018 to 2021
+and all in the evening; there are none after the fire. Every photo in this README is credited in
+[Photo credits](#photo-credits).
+
 #### One running total stops, the other takes off
 
 ![Animated running total of evenings at each site](figures/anim2_cumulative_evenings.svg)
@@ -97,7 +109,44 @@ not the whole story:
 The park is 1.3 km outside the burn perimeter, and the first check shows
 people still birded there through 2025.
 
+#### Three weeks after the fire, the old site was intact; 2 km north, whole blocks were gone
+
+| La Pintoresca Park, January 28, 2025 | West Altadena, the same flight |
+|---|---|
+| ![NOAA aerial image of La Pintoresca Park on 28 January 2025](figures/photos/noaa_la_pintoresca_2025-01-28.jpg) | ![NOAA aerial image of burned blocks in West Altadena on 28 January 2025](figures/photos/noaa_west_altadena_2025-01-28.jpg) |
+
+Both views are cut by latitude and longitude from NOAA's georeferenced
+aerial survey of January 28, 2025 (north is up). Left, about 460 m across:
+Fair Oaks Avenue runs down the left side and Washington Boulevard across the
+bottom; the park's trees, lawns and the red-roofed library stand unburned,
+and so do the houses around them. Right, about 650 m across and centred
+about 2 km north of the park, just west of Fair Oaks: the CAL FIRE perimeter
+crosses this view, and in its upper half most lots are grey ash with no
+roofs. So the dusk site itself did not burn; whatever changed, it was not
+the loss of the park ([`scripts/make_noaa_crops.py`](scripts/make_noaa_crops.py)
+makes both crops).
+
+
 ## 3. Pasadena City Hall took over, with bigger flocks
+
+| City Hall from the east, on Euclid Avenue | City Hall from the west, on Holly Street |
+|---|---|
+| ![Google Street View of Pasadena City Hall from Euclid Avenue, November 2026](figures/photos/streetview_city_hall_east_2026-11.jpg) | ![Google Street View of Pasadena City Hall from Holly Street, November 2026](figures/photos/streetview_city_hall_west_2026-11.jpg) |
+
+The new site, as Google Street View captured it in November 2026
+(screenshots with Google's attribution kept in the image). City Hall is a
+civic building with a domed tower in the middle of downtown Pasadena, a very
+different setting from a residential park. No research-grade iNaturalist
+photo of parrots within 500 m of City Hall carries a licence that allows
+reuse here (CC0, CC BY or CC BY-SA), so none is reproduced.
+
+![The central courtyard of Pasadena City Hall, with its fountain and trees](figures/photos/commons_pasadena_city_hall_courtyard_2013.jpg)
+
+The building wraps around a central courtyard planted with mature trees
+(photo from 2013, Wikimedia Commons). The records place the big dusk counts
+at City Hall but do not say which trees the flocks use, so this photo shows
+the setting, not a roost tree.
+
 
 #### The main dusk site moved 2.5 km south-southeast
 
@@ -203,6 +252,35 @@ it. Candidates that the records cannot separate:
   so where they meet at dusk;
 - ordinary roost switching, as seen in this figure.
 
+![NASA AVIRIS-3 false-colour image of the Eaton Fire burn area, 11 January 2025](figures/photos/nasa_aviris_altadena_2025-01-11.jpg)
+
+NASA's airborne AVIRIS-3 instrument flew over the burn on January 11, 2025.
+In this false-colour image (annotated by NASA Earth Observatory), burned
+foothills show as rust orange, the burned part of Altadena as dark brown,
+and unburned Pasadena as green at the bottom. It shows how large
+and close the fire was, which is why it is a natural suspect, but an image
+cannot show what the birds did.
+
+![U.S. Forest Service crews clearing debris and hazard trees in Altadena, 17 January 2025](figures/photos/usfs_altadena_hazard_trees_2025-01-17.jpg)
+
+Ten days after the fire, Forest Service crews were clearing debris and
+hazard trees in Altadena (official photo; the exact street is not given).
+Tree removal across the burn area is one way the fire could have changed
+where flocks feed, the third candidate above. The records cannot measure it.
+
+| La Pintoresca Park from Fair Oaks Avenue, November 2023 | The same park, November 2026 |
+|---|---|
+| ![Google Street View of La Pintoresca Park from Fair Oaks Avenue, November 2023](figures/photos/streetview_la_pintoresca_2023-11.jpg) | ![Google Street View of La Pintoresca Park from Fair Oaks Avenue, November 2026](figures/photos/streetview_la_pintoresca_2026-11.jpg) |
+
+Google Street View from Fair Oaks Avenue, looking east across the park to the
+library, before the fire (left) and nearly two years after it (right). The
+two captures are from nearby points on the street, so the framing differs. Large
+trees still stand in both, and a newly staked young tree appears in 2026. From
+the street it is not possible to tell whether particular roost trees lost
+limbs in the January 2025 windstorm, so the photos rule out wholesale loss of
+the park's trees, not smaller changes.
+
+
 ## 5. Who is gathering, and when
 
 #### Nearly every big dusk count is of Red-crowned Amazons
@@ -215,6 +293,19 @@ Endangered) dominate both. Of the 697 dusk checklists with 100+ amazons,
 687 (98.6 %) are recorded as Red-crowned Amazons alone; the other 10 also
 name Yellow-headed or Lilac-crowned Amazons. The parakeets in the records
 keep different hours and places and are left out of the roost analysis.
+
+| Red-crowned Amazon | Two amazons together |
+|---|---|
+| ![Red-crowned Amazon at La Pintoresca Park, 1 July 2020](figures/photos/inat_la_pintoresca_red-crowned_2020-07-01.jpg) | ![Two amazons on a branch at La Pintoresca Park, 4 March 2020](figures/photos/inat_la_pintoresca_amazona_pair_2020-03-04.jpg) |
+
+Both photos were taken in La Pintoresca Park. Left (July 1, 2020, 10 minutes
+before sunset): the red forehead that gives the Red-crowned Amazon its name.
+Right (March 4, 2020, 20 minutes after sunset): two amazons with yellow on the
+head. The observer's note says the bird on the right is paired with a
+Yellow-headed Amazon, and the record is identified only to the genus
+*Amazona*, so it may be a hybrid or a hard-to-tell individual. Pairs like this
+are why a few big counts list more than one species.
+
 
 #### The big counts come in the half hour before sunset
 
@@ -229,6 +320,13 @@ fire the shape is almost the same (median 25 minutes before, middle half 44
 to 11 minutes before). The timing did not change with the site, which fits
 reading the new site as the same evening gathering (inference). It also sets
 the field kit's start time: 45 minutes before sunset.
+
+![A Red-crowned Amazon in low evening sun at La Pintoresca Park, 26 June 2021](figures/photos/inat_la_pintoresca_red-crowned_2021-06-26.jpg)
+
+The light in the photos matches the clock: this one was taken at 7:48 pm on
+June 26, 2021, 20 minutes before sunset, in the warm low sun of the window in
+the figure above.
+
 
 ## 6. What is still unknown, and how to find out
 
@@ -271,6 +369,19 @@ a ±5° reading error, so a single evening with flocks seen from two of them
 should settle which way the birds go. From Allendale Park they differ by
 only 9°, so it is a backup site.
 
+| Jefferson Park (V2), from E Villa Street | Allendale Park (V3), from Allendale Road |
+|---|---|
+| ![Google Street View of Jefferson Park ballfield from E Villa Street, October 2026](figures/photos/streetview_v2_jefferson_park_2026-10.jpg) | ![Google Street View of Allendale Park from Allendale Road, October 2026](figures/photos/streetview_v3_allendale_park_2026-10.jpg) |
+
+What two of the standing spots look like from the street (Google Street View,
+October 2026). At Jefferson Park the ballfield opens to the right of E Villa
+Street, which is the open ground the kit asks you to stand on. At this point
+on Allendale Road the street front of Allendale Park is a playground and a
+restroom under trees; the kit's standing spot is on the ballfield, so the
+view there is worth checking on arrival. These are views of the
+places, not observations of the birds.
+
+
 The kit:
 
 - `docs/field-kit/field-kit.pdf`: a printable page for 2026-12-15 to
@@ -286,6 +397,34 @@ The kit:
 - `scripts/field_triangulation.py`: converts magnetic to true bearings with
   the World Magnetic Model and draws the fix with 50 % and 90 % regions
   (`--pool` combines evenings when one person visits one park per evening).
+
+## Photo credits
+
+Photos are illustrations, not data: none of them enters any count or
+figure. Each was checked against its source for place (coordinates or
+landmarks), date and, for birds, a research-grade species identification.
+Licences require naming the photographers, so they are named here; the data
+analysis itself names no observer.
+
+| Photo | Source | Author | Licence |
+|---|---|---|---|
+| Red-crowned Amazons, La Pintoresca Park, 2018-11-28 | [iNaturalist photo 28660868](https://www.inaturalist.org/photos/28660868) (observation [18717256](https://www.inaturalist.org/observations/18717256)) | James M. Maley | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Red-crowned Amazon, La Pintoresca Park, 2020-07-01 | [iNaturalist photo 82259466](https://www.inaturalist.org/photos/82259466) (observation [51762888](https://www.inaturalist.org/observations/51762888)) | James M. Maley | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Two amazons, La Pintoresca Park, 2020-03-04 | [iNaturalist photo 62800442](https://www.inaturalist.org/photos/62800442) (observation [39576158](https://www.inaturalist.org/observations/39576158)) | James M. Maley | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Red-crowned Amazon, La Pintoresca Park, 2021-06-26 | [iNaturalist photo 139463618](https://www.inaturalist.org/photos/139463618) (observation [84823662](https://www.inaturalist.org/observations/84823662)) | James M. Maley | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| La Pintoresca Park and West Altadena from the air, 2025-01-28 | NOAA Emergency Response Imagery, [2025 California Fires, 20250128a_RGB](https://noaa-eri-pds.s3.amazonaws.com/index.html#2025_California_Fires/20250128a_RGB/) via the [Registry of Open Data on AWS](https://registry.opendata.aws/noaa-eri/); cropped by `scripts/make_noaa_crops.py` | NOAA National Geodetic Survey | Public domain (U.S. Government work) |
+| Eaton Fire burn area, AVIRIS-3, 2025-01-11 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Altadenaeaton_aviris_20250111_lrg.jpg), from [NASA Earth Observatory](https://earthobservatory.nasa.gov/images/153821/eaton-fire-leaves-california-landscape-charred) | NASA Earth Observatory (Lauren Dauphin), AVIRIS-3 data | Public domain (NASA) |
+| Clearing debris and hazard trees in Altadena, 2025-01-17 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clearing_Debris_and_Hazard_Trees_in_Altadena_(54272062592).jpg) | U.S. Forest Service (Benjamin Cossel) | Public domain (U.S. Government work) |
+| Pasadena City Hall central courtyard, 2013-07-07 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pasadena_City_Hall_Central_Court_Area.jpg) | Afpeach | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (resized only) |
+| Pasadena City Hall from Euclid Ave and from Holly St, Nov 2026 | Google Maps Street View, screenshots taken 2026-12-16 | Imagery © 2026 Google | Shown with Google's attribution kept visible in the image |
+| La Pintoresca Park from Fair Oaks Ave, Nov 2023 and Nov 2026 | Google Maps Street View, screenshots taken 2026-12-16 | Imagery © 2026 Google | as above |
+| Jefferson Park and Allendale Park, Oct 2026 | Google Maps Street View, screenshots taken 2026-12-16 | Imagery © 2026 Google | as above |
+
+Google screenshots use only Google's own Street View captures (the panel
+reads "Google Street View"), not photospheres uploaded by members of the
+public. The Lower Arroyo Park site had only such uploads, so it has no photo
+here. The repository's MIT licence covers code only and does not cover these photos; each keeps
+the licence in this table. `data/photos/credits.csv` has the same list.
 
 ## Other limits of the records
 

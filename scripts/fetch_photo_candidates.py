@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 from _common import ROOT, SESSION, get_json
@@ -125,11 +126,17 @@ def commons():
     return list(found.values())
 
 
-def thumb(url, name):
-    r = SESSION.get(url, timeout=60)
-    if r.status_code == 200:
-        (IMG / name).write_bytes(r.content)
-        return True
+def thumb(url, name, pause=0.0):
+    for i in range(4):
+        r = SESSION.get(url, timeout=60)
+        if r.status_code == 200:
+            (IMG / name).write_bytes(r.content)
+            time.sleep(pause)
+            return True
+        if r.status_code == 429:
+            time.sleep(10 * (i + 1))
+            continue
+        break
     print("thumb fail", r.status_code, url, flush=True)
     return False
 
@@ -141,9 +148,9 @@ def main():
         thumb(rec["url_square"].replace("square", "medium"), rec["thumb_file"])
     cm = commons()
     for i, rec in enumerate(cm):
-        if rec.get("thumb"):
+        if rec.get("thumb") and not rec["title"].lower().endswith((".svg", ".pdf", ".tif", ".tiff", ".webm", ".ogv")):
             rec["thumb_file"] = f"commons_{i:04d}.jpg"
-            if not thumb(rec["thumb"], rec["thumb_file"]):
+            if not thumb(rec["thumb"], rec["thumb_file"], pause=1.5):
                 rec["thumb_file"] = None
     (OUT / "inat.json").write_text(json.dumps(ia, indent=1))
     (OUT / "commons.json").write_text(json.dumps(cm, indent=1))
