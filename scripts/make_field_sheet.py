@@ -9,6 +9,7 @@ data/field/vantage_points.csv. Nothing here records or invents observations.
 from __future__ import annotations
 
 import datetime as dt
+from html import escape
 import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -23,6 +24,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfbase.pdfmetrics import registerFontFamily
 from reportlab.pdfgen import canvas
 from reportlab.platypus import (PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table,
                                 TableStyle)
@@ -35,15 +37,13 @@ CITY_HALL = (34.14784, -118.14331)
 INK, INK2, RULE, TINT = colors.HexColor("#191919"), colors.HexColor("#666666"), \
     colors.HexColor("#cfcfcf"), colors.HexColor("#f2f2f2")
 
-FONT_FILES = ["/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
-              "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"]
-for f in FONT_FILES:
-    if Path(f).exists():
-        pdfmetrics.registerFont(TTFont("CJK", f, subfontIndex=0))
-        FONT = "CJK"
-        break
-else:
-    raise SystemExit("needs a CJK font (WenQuanYi Zen Hei or Noto Sans CJK)")
+DEJAVU = Path("/usr/share/fonts/truetype/dejavu")
+if not (DEJAVU / "DejaVuSans.ttf").exists():
+    raise SystemExit("needs DejaVu Sans (fonts-dejavu-core)")
+pdfmetrics.registerFont(TTFont("DejaVu", str(DEJAVU / "DejaVuSans.ttf")))
+pdfmetrics.registerFont(TTFont("DejaVu-Bold", str(DEJAVU / "DejaVuSans-Bold.ttf")))
+registerFontFamily("DejaVu", normal="DejaVu", bold="DejaVu-Bold", italic="DejaVu", boldItalic="DejaVu-Bold")
+FONT = "DejaVu"
 
 S = dict(
     h1=ParagraphStyle("h1", fontName=FONT, fontSize=13.5, leading=17, textColor=INK),
@@ -55,14 +55,6 @@ S = dict(
     cell=ParagraphStyle("cell", fontName=FONT, fontSize=6.9, leading=8.6, textColor=INK),
     small=ParagraphStyle("small", fontName=FONT, fontSize=6.4, leading=8, textColor=INK2),
 )
-VIEW_ZH = {"open": "开阔", "partly open": "部分遮挡", "limited": "受限"}
-NOTE_ZH = {
-    "V1": "公园小、大树多。站在公园东侧草坪。朝市政厅（南偏西）低处被树和房子挡住，鹦鹉要飞高或到头顶才看得见。",
-    "V2": "Monte Vista St 和 E Villa St 之间的棒球场。站在球场东侧，朝西南偏西看过球场。南边 250 米是 210 号高速，有噪音。",
-    "V3": "Marengo Ave 和 Allendale Rd 路口的球场。站在球场南侧（靠 Allendale Rd），朝北看过球场；北边远处是 Blair 高中和市中心楼群。",
-    "V4": "W California Blvd 南边的小圆形草坪，四周是树，西边紧挨公寓楼，东北方向是 Huntington 医院高楼。只能看头顶的天空。",
-    "V5": "在 Arroyo Seco 河谷底的球场。站在球场东侧。朝市政厅（东偏南）方向，河谷东坡 200 米内升高约 40 米，鹦鹉会很早消失在坡顶，记下它们越过坡顶的方位。",
-}
 ORDER_SOLO = ["V2", "V5", "V1", "V3", "V4"]
 
 
@@ -81,7 +73,6 @@ def t(x):
     return x.strftime("%H:%M")
 
 
-WD = "一二三四五六日"
 
 
 def grid(data, widths, header_rows=1, zebra=True, font_size=6.9):
@@ -109,27 +100,30 @@ def field_kit(start, days, vp):
     W = letter[0] - 1.0 * inch
     P = lambda s, st="body": Paragraph(s, S[st])
     story = [
-        P("帕萨迪纳鹦鹉 · 日落罗盘观测野外工具包", "h1"),
-        P(f"{start:%Y-%m-%d} 至 {end:%Y-%m-%d} · 目标：记下傍晚鹦鹉群飞走的罗盘方位，看它们是不是都飞向帕萨迪纳市政厅。"
-          "表里的方位是预测，你读到的才是数据。", "sub"),
+        P("Pasadena parrots · sunset compass field kit", "h1"),
+        P(f"{start:%b %d} to {end:%b %d, %Y} · Goal: read the compass bearing on which each parrot flock leaves at dusk, "
+          "to test whether they all head for Pasadena City Hall. Bearings in the tables are predictions; "
+          "only what you read is data.", "sub"),
         Spacer(1, 4),
     ]
     # --- sunset table, two side-by-side halves
-    head = ["日期", "到场", "开始记录", "日落", "结束(民用昏影)"]
+    head = ["date", "arrive", "start log", "sunset", "stop (civil dusk)"]
     half = (len(ev) + 1) // 2
     def rows(chunk):
-        return [head] + [[f"{e['date']:%m-%d} 周{WD[e['date'].weekday()]}", t(e["arrive"]), t(e["start"]),
+        return [head] + [[f"{e['date']:%a %b %d}", t(e["arrive"]), t(e["start"]),
                           t(e["sunset"]), t(e["dusk"])] for e in chunk]
     cw = [0.78 * inch, 0.5 * inch, 0.62 * inch, 0.5 * inch, 0.9 * inch]
     left, right = grid(rows(ev[:half]), cw), grid(rows(ev[half:]), cw)
-    story += [P("1 · 每晚时间（太平洋时间，按市政厅计算）", "h2"),
+    story += [P("1 · Times each evening (Pacific time, computed for City Hall)", "h2"),
               Table([[left, right]], colWidths=[W / 2, W / 2],
                     style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]),
-              P("2025 年市政厅的 eBird 清单中位数在日落前 23 分钟开始。日落后天很快变暗，提前到场找好站位、校准罗盘。", "small")]
+              P("Half of all big dusk counts on eBird started between 47 and 13 minutes before sunset. Light fades fast after sunset, "
+                "so arrive early to find your spot and check the compass.", "small")]
     # --- vantage table
-    vh = [P("点", "cell"), P("公园 · 站位", "cell"), P("距市政厅", "cell"),
-          P("飞向市政厅时你会读到(磁)", "cell"), P("飞向旧点 La Pintoresca 时(磁)", "cell"),
-          P("卫星图视野", "cell"), P("站位说明（2026-12-15 Google 卫星图检查，未实地看过）", "cell")]
+    vh = [P("#", "cell"), P("park · position", "cell"), P("to City Hall", "cell"),
+          P("you read if flocks fly to City Hall (mag.)", "cell"), P("you read if they fly to La Pintoresca (mag.)", "cell"),
+          P("view in satellite imagery", "cell"),
+          P("where to stand (Google satellite imagery, 2026-12-15; not yet checked on site)", "cell")]
     vrows = [vh]
     for r in vp.itertuples():
         vrows.append([P(f"<b>{r.vantage_id}</b>", "cell"),
@@ -137,36 +131,47 @@ def field_kit(start, days, vp):
                       P(f"{r.dist_to_city_hall_m/1000:.1f} km", "cell"),
                       P(f"<b>{r.bearing_mag_to_city_hall:.0f}°</b>", "cell"),
                       P(f"{r.bearing_mag_to_old_site:.0f}°", "cell"),
-                      P(VIEW_ZH.get(r.imagery_view, r.imagery_view), "cell"),
-                      P(NOTE_ZH[r.vantage_id], "cell")])
-    story += [P("2 · 五个观测点", "h2"),
-              grid(vrows, [0.28 * inch, 1.12 * inch, 0.52 * inch, 0.78 * inch, 0.86 * inch, 0.55 * inch,
-                           W - 4.11 * inch]),
-              P("磁方位已减去 WMM2025 磁偏角（东偏 11.3°）。罗盘直接读，不要自己换算。V3 两种假设只差 9°，分不开，但能定距离。", "small")]
+                      P(r.imagery_view, "cell"),
+                      P(escape(r.imagery_note), "cell")])
+    story += [P("2 · The five parks", "h2"),
+              grid(vrows, [0.3 * inch, 1.12 * inch, 0.52 * inch, 0.8 * inch, 0.86 * inch, 0.55 * inch,
+                           W - 4.15 * inch]),
+              P("Magnetic bearings already subtract the WMM2025 declination (11.3° E). Read the compass as is; "
+                "do not convert. At V3 the two predictions differ by only 9°, so V3 mainly fixes the distance.", "small")]
     # --- how to
     how = [
-        "<b>一个人做：</b>每晚只去一个点，按 " + " → ".join(ORDER_SOLO) +
-        " 的顺序轮换；V1、V5、V2 上两种假设差 47° 到 81°，最好分。两个人以上：同一晚分站不同的点，效果最好。",
-        "<b>检查罗盘：</b>如果站位看得见市政厅的穹顶，先对它读一次，应接近下表“飞向市政厅”那一栏；差超过 5°，先看身边有没有铁器。",
-        "<b>站位：</b>离汽车、铁杆、铁栏杆、变电箱至少 5 米；读数时手机、钥匙、望远镜离开罗盘。",
-        "<b>选群：</b>挑方向稳定、直线飞的鹦鹉群，不要追在原地盘旋的。",
-        "<b>读数：</b>一直看到它们落到天际线下或消失，沿罗盘对准消失的那一点，读<b>磁方位</b>到 1°。",
-        "<b>误差：</b>干净的读数记 5；鸟群转弯或你读得匆忙记 10。",
-        "<b>不要做：</b>不放录音、不用闪光、不进私人院子、不拍人脸和车牌；红冠亚马逊鹦鹉是 IUCN 濒危物种，不公开具体栖息树。",
+        "<b>On your own:</b> one park per evening, in the order " + " → ".join(ORDER_SOLO) +
+        ". At V1, V5 and V2 the two predictions differ by 47° to 81°, the clearest test. "
+        "Two or more people: stand at different parks on the same evening.",
+        "<b>Check the compass:</b> if you can see the City Hall dome, take a bearing on it first; it should be close "
+        "to the City Hall column below. If it is off by more than 5°, look for steel nearby.",
+        "<b>Where to stand:</b> at least 5 m from cars, steel poles, railings and transformers. Keep phone, keys "
+        "and binoculars away from the compass while you read.",
+        "<b>Which flock:</b> one flying a steady, straight line; skip birds circling in place.",
+        "<b>Reading:</b> follow the flock until it drops below the skyline or you lose it, sight along the compass "
+        "at that point and read the <b>magnetic</b> bearing to 1°.",
+        "<b>Error:</b> write 5 for a clean reading, 10 if the flock curved or you were rushed.",
+        "<b>Please don't:</b> play calls, use flash, enter private yards, or photograph faces or licence plates. "
+        "Red-crowned Amazons are IUCN Endangered; do not publish exact roost trees.",
     ]
-    story += [P("3 · 怎么读一个方位", "h2")] + [P("· " + h) for h in how]
-    cols = [("时间", "鸟群消失的时刻，24 小时制"), ("点", "V1–V5"), ("磁方位", "罗盘读数 0–359"),
-            ("误差", "5 或 10"), ("群大小", "1 / 2-5 / 6-20 / 21-50 / 51-200 / >200"),
-            ("高度", "低（低于屋顶）/ 中 / 高"), ("稳定", "一直直线飞 = y"), ("备注", "风、鹰、分群等")]
-    story += [P("4 · 每一行记什么", "h2"),
-              grid([["栏", "怎么填"]] + [[a, b] for a, b in cols], [0.7 * inch, W - 0.7 * inch], font_size=6.8),
-              P("回家后把记录抄进仓库的 data/field/observations.csv（另附手机可填的 phone-log.pdf），"
-                "再运行 python scripts/field_triangulation.py。同一晚有两个以上点的读数才会画出定位图；"
-                "一个人每晚换一个点时，加 --pool 把几晚合在一起算（前提是这几晚鹦鹉睡在同一个地方）。", "small")]
+    story += [P("3 · How to read a bearing", "h2")] + [P("· " + h) for h in how]
+    cols = [("time", "when the flock vanished, 24-hour clock"), ("spot", "V1–V5"),
+            ("bearing", "magnetic compass reading, 0–359"), ("error", "5 or 10"),
+            ("flock size", "1 / 2-5 / 6-20 / 21-50 / 51-200 / >200"),
+            ("height", "low (below rooftops) / mid / high"), ("steady", "y if it held a straight line"),
+            ("notes", "wind, hawk, flock split ...")]
+    story += [P("4 · What to write in each row", "h2"),
+              grid([["column", "what to write", "column", "what to write"]] +
+                   [[cols[k][0], cols[k][1], cols[k + 4][0], cols[k + 4][1]] for k in range(4)],
+                   [0.65 * inch, W / 2 - 0.65 * inch, 0.65 * inch, W / 2 - 0.65 * inch], font_size=6.8),
+              P("At home, copy the rows into data/field/observations.csv (or fill in phone-log.pdf on your phone) "
+                "and run python scripts/field_triangulation.py. A location is drawn once two or more parks have "
+                "readings on the same evening. One person visiting one park per evening can add --pool to combine "
+                "evenings, which assumes the parrots used the same roost on all of them.", "small")]
     # --- page 2: log
-    story += [PageBreak(), P("观测记录 · 日期 ________  点 V__  天气/风 ______________  开始 ____  结束 ____", "h2"),
+    story += [PageBreak(), P("Field log · date ________  spot V__  weather/wind ______________  start ____  stop ____", "h2"),
               Spacer(1, 3)]
-    lh = ["#", "时间", "磁方位°", "误差°", "群大小", "高度", "稳定 y/n", "备注"]
+    lh = ["#", "time", "bearing °", "error °", "flock size", "height", "steady y/n", "notes"]
     lw = [0.3, 0.6, 0.75, 0.55, 0.85, 0.6, 0.65]
     lw = [x * inch for x in lw] + [W - sum(x * inch for x in [0.3, 0.6, 0.75, 0.55, 0.85, 0.6, 0.65])]
     log = Table([lh] + [[str(i)] + [""] * 7 for i in range(1, 31)], colWidths=lw, rowHeights=[14] + [21.5] * 30)
@@ -175,7 +180,8 @@ def field_kit(start, days, vp):
                              ("LINEBELOW", (0, 0), (-1, -1), 0.4, RULE),
                              ("LINEBELOW", (0, 0), (-1, 0), 0.8, INK2), ("VALIGN", (0, 0), (-1, -1), "MIDDLE")]))
     story += [log, Spacer(1, 4),
-              P("GPS：在每个站位用手机记一次经纬度和精度，抄进 observations.csv 的 lat、lon、gps_accuracy_m。", "small")]
+              P("GPS: at each spot, note your phone's latitude, longitude and accuracy once, for the lat, lon and "
+                "gps_accuracy_m columns of observations.csv.", "small")]
     doc.build(story)
 
 
@@ -189,12 +195,12 @@ def phone_log(start, days, vp, n_rows=12):
     per_page, page = 4, 0
     def header():
         c.setFont(FONT, 11); c.setFillColor(INK)
-        c.drawString(m, y0, "鹦鹉日落方位 · 手机记录")
+        c.drawString(m, y0, "Parrot sunset bearings · phone log")
         c.setFont(FONT, 7); c.setFillColor(INK2)
-        c.drawString(m, y0 - 12, "点开方框就能填。存好后把内容抄进 observations.csv。")
+        c.drawString(m, y0 - 12, "Tap a box to type. Copy the rows into observations.csv later.")
         y = y0 - 34
         x = m
-        for label, name, w in [("日期", "date", 1.05), ("点 V", "vantage", 0.4), ("天气/风", "weather", 0.62)]:
+        for label, name, w in [("date", "date", 0.95), ("spot V", "vantage", 0.35), ("weather", "weather", 0.62)]:
             c.setFont(FONT, 7.5); c.setFillColor(INK); c.drawString(x, y + 3, label)
             lw = pdfmetrics.stringWidth(label, FONT, 7.5) + 4
             form.textfield(name=f"p{page}_{name}", x=x + lw, y=y - 2, width=w * inch, height=16,
@@ -202,8 +208,8 @@ def phone_log(start, days, vp, n_rows=12):
             x += lw + w * inch + 0.1 * inch
         return y - 30
     y = header()
-    fields = [("时间", "time", 0.8), ("磁方位°", "bearing", 0.8), ("误差°", "err", 0.55),
-              ("群大小", "size", 0.9), ("高度", "height", 0.6), ("稳定y/n", "stable", 0.6)]
+    fields = [("time", "time", 0.8), ("bearing °", "bearing", 0.8), ("error °", "err", 0.55),
+              ("flock size", "size", 0.9), ("height", "height", 0.6), ("steady y/n", "stable", 0.6)]
     for i in range(1, n_rows + 1):
         if (i - 1) % per_page == 0 and i > 1:
             c.showPage(); page += 1; y = header()
@@ -218,7 +224,7 @@ def phone_log(start, days, vp, n_rows=12):
                            borderColor=RULE, fillColor=colors.white, borderWidth=0.6)
             x += w * inch + 0.08 * inch
         yy -= 34
-        c.setFont(FONT, 6.5); c.setFillColor(INK2); c.drawString(m + 0.32 * inch, yy + 18, "备注")
+        c.setFont(FONT, 6.5); c.setFillColor(INK2); c.drawString(m + 0.32 * inch, yy + 18, "notes")
         form.textfield(name=f"r{i}_note", x=m + 0.32 * inch, y=yy, width=PW - 2 * m - 0.32 * inch, height=16,
                        fontSize=9, borderColor=RULE, fillColor=colors.white, borderWidth=0.6)
         y = yy - 28
