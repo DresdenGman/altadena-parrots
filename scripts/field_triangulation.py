@@ -87,7 +87,7 @@ def plan_figure(fire, places, roads, green, res, vp):
     D = vp.declination_2027_deg.mean()
     ax.set_title("Field plan: five public vantage points around the current dusk gathering", pad=22)
     ax.text(0, 1.012, f"Dashed lines are predictions, not sightings. Magnetic bearings use WMM2025 declination "
-            f"{D:.1f}° E for Jan 2027.", transform=ax.transAxes, fontsize=7.6, color=INK2)
+            f"{D:.1f}° E for Dec 2026 – Jan 2027.", transform=ax.transAxes, fontsize=7.6, color=INK2)
     handles = [Line2D([], [], ls="", marker="^", ms=9, mfc=AQUA, mec=SURF, label="vantage point (public park)"),
                Line2D([], [], color=ORANGE, ls=(0, (4, 3)), lw=1.3, label="H1: flocks head for City Hall"),
                Line2D([], [], color=BLUE, ls=(0, (4, 3)), lw=1.3, label="H0: flocks head for the old site"),
@@ -102,7 +102,7 @@ def plan_figure(fire, places, roads, green, res, vp):
     plt.close(fig)
 
 
-def fix_figure(fire, places, roads, res, day, bs, fix, h50, h90):
+def fix_figure(fire, places, roads, res, day, bs, fix, h50, h90, pooled=False):
     fig, ax = plt.subplots(figsize=(8.4, 7.4))
     base(ax, fire, places, roads, label_places=False)
     zoom(ax, fix["lat"], fix["lon"])
@@ -119,9 +119,13 @@ def fix_figure(fire, places, roads, res, day, bs, fix, h50, h90):
         for g in geoms:
             ax.fill(*g.exterior.xy, color=INK, alpha=a, lw=0, zorder=5)
     ax.scatter([fix["lon"]], [fix["lat"]], marker="+", s=120, color=INK, lw=1.6, zorder=7)
-    ax.set_title(f"Roost fix from {len(bs)} compass bearings, evening of {day}", pad=22)
-    ax.text(0, 1.012, "Wedges: ± each bearing's recorded error. Dark: 50% and 90% highest-density regions "
-            "(von Mises errors, 10% outlier floor).", transform=ax.transAxes, fontsize=7.6, color=INK2)
+    when = f"evenings {day} (pooled)" if pooled else f"evening of {day}"
+    ax.set_title(f"Roost fix from {len(bs)} compass bearings, {when}", pad=22)
+    note = ("Wedges: ± each bearing's recorded error. Dark: 50% and 90% highest-density regions "
+            "(von Mises errors, 10% outlier floor).")
+    if pooled:
+        note += " Pooled: assumes one roost on all evenings."
+    ax.text(0, 1.012, note, transform=ax.transAxes, fontsize=7.6, color=INK2)
     fig.tight_layout()
     for ext in ("png", "svg"):
         fig.savefig(FIG / f"fig5_field_triangulation.{ext}", dpi=220)
@@ -129,6 +133,7 @@ def fix_figure(fire, places, roads, res, day, bs, fix, h50, h90):
 
 
 def main():
+    pooled = "--pool" in sys.argv[1:]
     fire = gpd.read_file(RAW / "eaton_fire_2025_perimeter.geojson")
     places = gpd.read_file(RAW / "tiger2024_places_aoi.geojson")
     roads = gpd.read_file(RAW / "osm_roads_aoi.geojson")
@@ -139,10 +144,11 @@ def main():
     print("wrote figures/fig4_field_plan.png")
 
     obs = load_observations(FIELD / "observations.csv")
-    evenings = usable_evenings(obs)
+    evenings = usable_evenings(obs, pool=pooled)
     if not evenings:
+        need = "across the pooled evenings" if pooled else "on the same evening (or run with --pool)"
         print(f"observations.csv has {len(obs)} usable rows; a fix needs bearings from at least two vantage "
-              "points on the same evening. No triangulation figure drawn.")
+              f"points {need}. No triangulation figure drawn.")
         return
     rows = []
     last = None
@@ -157,14 +163,14 @@ def main():
         h50, _ = hpd_polygon(X, Y, P, 0.5, 25, center=c)
         h90, _ = hpd_polygon(X, Y, P, 0.9, 25, center=c)
         a90 = gpd.GeoSeries([h90], crs=4326).to_crs(32611).area.iloc[0] / 1e4
-        rows.append(dict(date_local=day, n_bearings=len(bs), n_vantages=len({b.label.split()[0] for b in bs}),
+        rows.append(dict(date_local=day, pooled=pooled, n_bearings=len(bs), n_vantages=len({b.label.split()[0] for b in bs}),
                          fix_lat=round(fix["lat"], 5), fix_lon=round(fix["lon"], 5),
                          rms_perp_m=round(fix["rms_perp_m"], 1), all_in_front=fix["all_in_front"],
                          hpd90_area_ha=round(a90, 1)))
         last = (day, bs, fix, h50, h90)
     if rows:
         pd.DataFrame(rows).to_csv(PRO / "field_fixes.csv", index=False)
-        fix_figure(fire, places, roads, res, *last)
+        fix_figure(fire, places, roads, res, *last, pooled=pooled)
         print(f"wrote data/processed/field_fixes.csv ({len(rows)} evenings) and figures/fig5_field_triangulation.png")
 
 

@@ -50,3 +50,15 @@ def test_out_of_range_bearing_rejected(tmp_path):
     p.write_text(HEADER + "SYN-1,2027-01-09,17:05,V1,34.17,-118.14,5,400,5,baseplate,,,,,,synthetic\n")
     with pytest.raises(ValueError):
         load_observations(p)
+
+
+def test_pool_joins_one_spot_per_evening(tmp_path):
+    # SYNTHETIC: one made-up observer at a different spot on each of two evenings.
+    p = tmp_path / "observations.csv"
+    p.write_text(HEADER + "SYN-1,2027-01-09,17:05,V1,34.17,-118.14,5,190,5,baseplate,,,,,,synthetic\n"
+                          "SYN-2,2027-01-10,17:06,V5,34.15,-118.16,5,100,5,baseplate,,,,,,synthetic\n")
+    df = load_observations(p)
+    assert usable_evenings(df) == {}
+    ev = usable_evenings(df, pool=True)
+    assert list(ev) == ["2027-01-09 to 2027-01-10"]
+    assert len(ev["2027-01-09 to 2027-01-10"]) == 2

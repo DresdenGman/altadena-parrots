@@ -18,8 +18,13 @@ vantage points on the same evening.
 Five planned spots in public parks, taken from OpenStreetMap park polygons.
 `bearing_true_to_city_hall` and `bearing_true_to_old_site` are computed
 geodesic bearings (predictions under H1 and H0, see `docs/field-protocol.md`);
-`bearing_mag_to_city_hall` subtracts the WMM2025 declination for Jan 1, 2027.
-`sightline_checked` stays empty until the spot is checked on foot.
+`bearing_mag_to_city_hall` and `bearing_mag_to_old_site` subtract the WMM2025
+declination for Jan 1, 2027 (`declination_2027_deg`). Each point is a standing
+spot chosen from satellite imagery: `imagery_view` is `open`, `partly open` or
+`limited`, `imagery_checked` says which imagery and when, and `imagery_note`
+says where to stand and what blocks the view. Satellite imagery does not show
+the horizon from eye height, so `sightline_checked` records whether someone
+stood there and confirmed the low view toward City Hall.
 
 ## `observations.csv`
 
