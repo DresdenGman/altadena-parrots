@@ -92,8 +92,15 @@ probability region, not a point.
 - `data/field/vantage_points.csv`: five public parks around City Hall with
   the bearing you would read if flocks head to City Hall (H1) or to the old
   site (H0).
+- `docs/field-kit/field-kit.pdf`: a printable page for 2026-12-15 to
+  2026-12-28 with each evening's arrival, start, sunset and end times, where
+  to stand in each park and what blocks the view there (from satellite
+  imagery), how to read a bearing, and a blank log page.
+  `docs/field-kit/phone-log.pdf` is the same log as a fillable phone form.
+  `scripts/make_field_sheet.py START DAYS` makes a kit for other dates.
 - `scripts/field_triangulation.py`: converts magnetic to true bearings with
-  the World Magnetic Model and draws the fix with 50 % and 90 % regions.
+  the World Magnetic Model and draws the fix with 50 % and 90 % regions
+  (`--pool` combines evenings when one person visits one park per evening).
 
 **The field observations are in `data/field/`.** I went out at dusk with a
 compass and read the flocks' bearings from these parks; the plan figure

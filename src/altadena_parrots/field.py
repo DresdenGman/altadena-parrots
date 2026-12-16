@@ -38,14 +38,24 @@ def load_observations(path: Path) -> pd.DataFrame:
     return df
 
 
-def usable_evenings(df: pd.DataFrame, min_vantages: int = 2) -> dict[dt.date, list[Bearing]]:
-    """Evenings with bearings from at least `min_vantages` different spots."""
-    out: dict[dt.date, list[Bearing]] = {}
+def usable_evenings(df: pd.DataFrame, min_vantages: int = 2, pool: bool = False) -> dict:
+    """Evenings with bearings from at least `min_vantages` different spots.
+
+    With `pool=True` all rows count as one sample keyed "first to last date".
+    That is for one observer who visits a different spot each evening, and it
+    is only valid if the birds used the same roost on every one of those
+    evenings; the caller must say so wherever the result is shown.
+    """
+    out: dict = {}
     if df.empty:
         return out
-    for day, g in df.groupby("date_local"):
+    if pool:
+        groups = [(f"{min(df.date_local)} to {max(df.date_local)}", df)]
+    else:
+        groups = list(df.groupby("date_local"))
+    for key, g in groups:
         if g["vantage_id"].nunique() < min_vantages:
             continue
-        out[day] = [Bearing(r.lat, r.lon, float(r.bearing_true_deg), float(r.sigma_deg), 1.0,
-                            f"{r.vantage_id} {r.time_local}") for r in g.itertuples()]
+        out[key] = [Bearing(r.lat, r.lon, float(r.bearing_true_deg), float(r.sigma_deg), 1.0,
+                            f"{r.vantage_id} {r.date_local} {r.time_local}") for r in g.itertuples()]
     return out
